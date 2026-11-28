@@ -916,7 +916,9 @@ body.flow .s-quote blockquote{font-size:80px}
     document.body.classList.add("revue");
     const jump = (e) => { const li = e.target.closest("li[data-i]"); if (!li) return; const sch = schedule(), u = sch.units[+li.dataset.i]; if (!u) return;
       simOffset += (u.start + 1500) - now(); manual = { id: null, k: null, at: 0 }; sceneKey = ""; secKey = ""; if ($("#drawer").classList.contains("open")) closeDrawer(); tick(); if (!document.body.classList.contains("flow")) { $("#viewport").scrollTop = 0; $("#stage").scrollTop = 0; } };
-    $("#scene").addEventListener("click", jump); $("#drawerList").addEventListener("click", jump);
+    // pointerdown, not click: the list can be redrawn between press and release (live times, pause), which cancels a click
+    const press = (e) => { if (e.button > 0) return; jump(e); };
+    $("#scene").addEventListener("pointerdown", press); $("#drawerList").addEventListener("pointerdown", press);
   }
   // Light / dark theme
   function applyTheme() { document.documentElement.dataset.theme = theme; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = theme === "dark" ? "#0e0d0c" : "#f6f2ea"; }
