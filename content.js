@@ -62,7 +62,7 @@ window.GALA = {
       title: { fr: "Ouverture", en: "Opening" },
       presenter: { name: "M. Ayissi Jean Noël", role: { fr: "", en: "" }, org: "LIONGATE" },   // FONCTION À COMPLÉTER (vide = non affichée)
       sections: [
-        { layout: "carousel", duration: 240, images: [{ src: "assets/photos/panoramique.webp" }] },   // Panoramique seule (v9)
+        { layout: "carousel", duration: 240, images: [{ src: "assets/photos/panoramique.webp", fit: "whole" }] },   // affiche avec texte : toujours entière   // Panoramique seule (v9)
       ],
     },
     {
